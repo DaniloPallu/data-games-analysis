@@ -1,14 +1,12 @@
-SELECT 
-Genre,
-SUM(NA_SALES) as SALES_NA,
-SUM(EU_SALES) as SALES_EU,
-SUM(JP_SALES) as SALES_JP,
-SUM(OTHER_SALES) as SALES_OTHER_REGIONS,
-SUM(GLOBAL_SALES) as TOTAL_SALES
-FROM [analysis-games].[dbo].VideoGameSales
-Where Genre IS NOT NULL
-Group By Genre
-Order By Total_Sales
-
-
-
+-- 03. Vendas de cada genero por regiao e no total (milhoes de unidades)
+SELECT
+    Genre,
+    ROUND(SUM(NA_Sales), 2)     AS Sales_NA,
+    ROUND(SUM(EU_Sales), 2)     AS Sales_EU,
+    ROUND(SUM(JP_Sales), 2)     AS Sales_JP,
+    ROUND(SUM(Other_Sales), 2)  AS Sales_Other_Regions,
+    ROUND(SUM(Global_Sales), 2) AS Total_Sales
+FROM [analysis-games].[dbo].[VideoGameSales]
+WHERE Genre IS NOT NULL
+GROUP BY Genre
+ORDER BY Total_Sales DESC;
